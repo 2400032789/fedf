@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Management System - Login</title>
+  <link rel="stylesheet" href="login-styles.css">
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Login</h2>
+
+  <form id="loginForm">
+    <input type="text" id="username" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+
+    <select id="role" required>
+      <option value="" disabled selected>Select option</option>
+      <option value="admin">Admin</option>
+      <option value="lender">Lender</option>
+      <option value="borrower">Borrower</option>
+      <option value="analyst">Financial Analyst</option>
+    </select>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p>Don’t have an account? <a href="signup.html">Sign Up</a></p>
+</div>
+
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  let email = document.getElementById("username").value.trim();
+  let password = document.getElementById("password").value.trim();
+  let role = document.getElementById("role").value;
+
+  let savedUser = JSON.parse(localStorage.getItem("userData"));
+
+  if (!savedUser) {
+    alert("No account found. Please Sign Up first!");
+    return;
+  }
+
+  if (email === savedUser.email && password === savedUser.password && role === savedUser.role) {
+    alert("Login Successful!");
+    window.location.href = "home.html";
+  } else {
+    alert("Invalid Credentials!");
+  }
+});
+</script>
+
+</body>
+</html>

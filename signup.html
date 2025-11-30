@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Management System - Sign Up</title>
+  <link rel="stylesheet" href="login-styles.css">
+</head>
+
+<body>
+
+  <div class="form-container">
+    <h2>Sign Up</h2>
+
+    <form id="signupForm">
+      <input type="text" id="fullname" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+      <select id="role" required>
+        <option value="" disabled selected>Select Role</option>
+        <option value="admin">Admin</option>
+        <option value="lender">Lender</option>
+        <option value="borrower">Borrower</option>
+        <option value="analyst">Financial Analyst</option>
+      </select>
+
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  let fullname = document.getElementById("fullname").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+  let confirmPassword = document.getElementById("confirmPassword").value.trim();
+  let role = document.getElementById("role").value;
+
+  if (password !== confirmPassword) {
+    alert("Passwords do not match!");
+    return;
+  }
+
+  // Save user details in localStorage
+  let user = {
+    fullname: fullname,
+    email: email,
+    password: password,
+    role: role
+  };
+
+  localStorage.setItem("userData", JSON.stringify(user));
+
+  alert("Signup Successful! Now login.");
+
+  // Redirect to login
+  window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>
